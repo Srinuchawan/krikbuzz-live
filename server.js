@@ -144,6 +144,7 @@ async function api(req, path, params, body) {
 const server = http.createServer(async (req, res) => {
   const reply = (code, data, type = 'application/json') => { res.writeHead(code, { 'content-type': type }); res.end(data); };
   try {
+
     
     const url = new URL(req.url, 'http://x');
     if (url.pathname === '/style.css' || url.pathname === '/motion.css') return reply(200, await readFile(new URL('./public' + url.pathname, import.meta.url)), 'text/css; charset=utf-8');
