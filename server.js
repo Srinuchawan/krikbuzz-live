@@ -140,7 +140,6 @@ async function api(req, path, params, body) {
   return [404, { error: 'Not found' }];
 }
 
-
 const server = http.createServer(async (req, res) => {
   const reply = (code, data, type = 'application/json') => { res.writeHead(code, { 'content-type': type }); res.end(data); };
   try {
