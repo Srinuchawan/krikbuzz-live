@@ -1,5 +1,6 @@
-
 import http from 'node:http';
+import { scores } from './scores.js';
+import { news } from './news.js';
 import { readFile } from 'node:fs/promises';
 import { createHmac, scryptSync, randomBytes, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
@@ -101,6 +102,8 @@ async function api(req, path, params, body) {
     const { pass, ...user } = u;
     return [200, { token: token(user), user }];
   }
+  if (path === '/api/scores') return [200, await scores()];
+  if (path === '/api/news') return [200, { news: await news() }];
   if (path === '/api/matches') return [200, { matches: [{ id: 'demo', name: 'Pune Panthers v Mumbai Mariners', status: 'live', seq: last?.seq ?? 0, openOver: openOver(last) }] }];
   const [, action] = path.match(/^\/api\/matches\/demo\/(\w+)$/) || [];
   if (!action) return [404, { error: 'Not found' }];
@@ -141,6 +144,7 @@ const server = http.createServer(async (req, res) => {
   const reply = (code, data, type = 'application/json') => { res.writeHead(code, { 'content-type': type }); res.end(data); };
   try {
     const url = new URL(req.url, 'http://x');
+    if (url.pathname === '/style.css' || url.pathname === '/motion.css') return reply(200, await readFile(new URL('./public' + url.pathname, import.meta.url)), 'text/css; charset=utf-8');
     if (url.pathname === '/') return reply(200, await readFile(new URL('./public/index.html', import.meta.url)), 'text/html; charset=utf-8');
     let raw = '';
     for await (const c of req) if ((raw += c).length > 1e4) return reply(413, '{"error":"Too large"}');
