@@ -1,61 +1,151 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krizbuck AI | Live cricket score and match centre</title>
-<meta name="description" content="Live ball-by-ball cricket score, predictions, fan chat and match questions."><meta property="og:title" content="Krizbuck AI"><meta property="og:description" content="Live cricket match centre">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/motion.css">
-<nav aria-label="Main"><b>Krizbuck AI</b><a href="#live">Live</a><a href="#news">News</a><a href="#askbox">Ask</a><a href="#predict">Predict</a><a href="#fans">Chat</a><a href="#auth" id="login">Log in</a></nav>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krizbuck AI | Live cricket score and match centre</title>
+<meta name="description" content="Live ball-by-ball cricket score, predictions, fan chat and match questions.">
+<meta property="og:title" content="Krizbuck AI">
+<meta property="og:description" content="Live cricket match centre">
+<link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/motion.css">
+<nav aria-label="Main"><b>Krizbuck AI</b><a href="#live">Live</a><a href="#news">News</a><a href="#askbox">Ask</a><a
+        href="#predict">Predict</a><a href="#fans">Chat</a><a href="#auth" id="login">Log in</a></nav>
 <div id="ticker" aria-label="Headlines"></div>
-<div id="scores"><div id="row" aria-label="Matches"></div><button id="next" aria-label="Scroll matches">›</button></div>
-<div id="quick"><b>Quick access</b><button data-f="">All matches</button><button data-f="men">India men</button><button data-f="women">India women</button></div>
-<div id="news"><aside><h2>Latest news</h2><ul id="nl"><li>Loading headlines…</li></ul></aside><article id="lead"></article><small>News from BBC Sport</small></div>
+<div id="scores">
+    <div id="row" aria-label="Matches"></div><button id="next" aria-label="Scroll matches">›</button>
+</div>
+<div id="quick"><b>Quick access</b><button data-f="">All matches</button><button data-f="men">India men</button><button
+        data-f="women">India women</button></div>
+<div id="news">
+    <aside>
+        <h2>Latest news</h2>
+        <ul id="nl">
+            <li>Loading headlines…</li>
+        </ul>
+    </aside>
+    <article id="lead"></article><small>News from BBC Sport</small>
+</div>
 <p class="demo">Demo match below: scores are simulated.</p>
-<header><h1 style="margin:0;font-size:1rem">Pune Panthers v Mumbai Mariners</h1><div id="teams"><figure><svg viewBox="0 0 100 110" role="img" aria-label="Pune Panthers badge"><path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#18221f" stroke="#fff" stroke-width="4"/><g fill="#f5b82e"><ellipse cx="50" cy="70" rx="19" ry="15"/><circle cx="25" cy="49" r="8"/><circle cx="40" cy="35" r="8.5"/><circle cx="60" cy="35" r="8.5"/><circle cx="75" cy="49" r="8"/></g></svg><figcaption>Pune Panthers</figcaption></figure><b>v</b><figure><svg viewBox="0 0 100 110" role="img" aria-label="Mumbai Mariners badge"><path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#1456a0" stroke="#fff" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="29" r="8"/><path d="M50 37V85M34 49H66M25 62Q28 85 50 85Q72 85 75 62"/></g></svg><figcaption>Mumbai Mariners</figcaption></figure></div>
-<div id="score">Loading…</div><div id="sub"></div><div id="balls" aria-label="Recent balls"></div><div id="net" role="status">Connecting…</div></header>
+<header>
+    <h1 style="margin:0;font-size:1rem">Pune Panthers v Mumbai Mariners</h1>
+    <div id="teams">
+        <figure><svg viewBox="0 0 100 110" role="img" aria-label="Pune Panthers badge">
+                <path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#18221f" stroke="#fff" stroke-width="4" />
+                <g fill="#f5b82e">
+                    <ellipse cx="50" cy="70" rx="19" ry="15" />
+                    <circle cx="25" cy="49" r="8" />
+                    <circle cx="40" cy="35" r="8.5" />
+                    <circle cx="60" cy="35" r="8.5" />
+                    <circle cx="75" cy="49" r="8" />
+                </g>
+            </svg>
+            <figcaption>Pune Panthers</figcaption>
+        </figure><b>v</b>
+        <figure><svg viewBox="0 0 100 110" role="img" aria-label="Mumbai Mariners badge">
+                <path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#1456a0" stroke="#fff" stroke-width="4" />
+                <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+                    <circle cx="50" cy="29" r="8" />
+                    <path d="M50 37V85M34 49H66M25 62Q28 85 50 85Q72 85 75 62" />
+                </g>
+            </svg>
+            <figcaption>Mumbai Mariners</figcaption>
+        </figure>
+    </div>
+    <div id="score">Loading…</div>
+    <div id="sub"></div>
+    <div id="balls" aria-label="Recent balls"></div>
+    <div id="net" role="status">Connecting…</div>
+</header>
 <p id="msg" role="alert" style="text-align:center"></p>
 <main>
-<section id="live"><h2>Ball by ball</h2><ul id="feed"><li>Waiting for the first ball.</li></ul></section>
-<section id="auth"><h2>Join in</h2><form id="af"><input name="name" aria-label="Name" placeholder="Name (sign up only)"><input name="email" type="email" aria-label="Email" placeholder="Email" required><input name="password" type="password" aria-label="Password" placeholder="Password" required><button value="login">Log in</button> <button value="signup">Sign up</button></form></section>
-<section id="predict"><h2>Predict the next over</h2><p id="open"></p><div id="buckets"></div><h2>Leaderboard</h2><ul id="board"></ul></section>
-<section id="fans"><h2>Fan chat</h2><ul id="chat" aria-live="polite"></ul><form id="cf"><input id="ct" aria-label="Chat message" placeholder="Say something" maxlength="200" required><button>Send</button></form></section>
-<section id="askbox"><h2>Ask the match</h2><div class="chips" id="chips"></div><form id="qf"><input id="qt" aria-label="Question" placeholder="Who is the top scorer?" required><button>Ask</button></form><p id="ans" aria-live="polite"></p><small>Predictions are never guaranteed outcomes.</small></section>
+    <section id="live">
+        <h2>Ball by ball</h2>
+        <ul id="feed">
+            <li>Waiting for the first ball.</li>
+        </ul>
+    </section>
+    <section id="auth">
+        <h2>Join in</h2>
+        <form id="af"><input name="name" aria-label="Name" placeholder="Name (sign up only)"><input name="email"
+                type="email" aria-label="Email" placeholder="Email" required><input name="password" type="password"
+                aria-label="Password" placeholder="Password" required><button value="login">Log in</button> <button
+                value="signup">Sign up</button></form>
+    </section>
+    <section id="predict">
+        <h2>Predict the next over</h2>
+        <p id="open"></p>
+        <div id="buckets"></div>
+        <h2>Leaderboard</h2>
+        <ul id="board"></ul>
+    </section>
+    <section id="fans">
+        <h2>Fan chat</h2>
+        <ul id="chat" aria-live="polite"></ul>
+        <form id="cf"><input id="ct" aria-label="Chat message" placeholder="Say something" maxlength="200"
+                required><button>Send</button></form>
+    </section>
+    <section id="askbox">
+        <h2>Ask the match</h2>
+        <div class="chips" id="chips"></div>
+        <form id="qf"><input id="qt" aria-label="Question" placeholder="Who is the top scorer?"
+                required><button>Ask</button></form>
+        <p id="ans" aria-live="polite"></p><small>Predictions are never guaranteed outcomes.</small>
+    </section>
 
 </main>
 <script>
-const $=i=>document.getElementById(i),base='/api/matches/demo/';let token='',seq=0,open=null,first=true;
-async function api(url,body){const r=await fetch(url,body&&{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
-const say=t=>$('msg').textContent=t;
-const li=(t,c)=>{const e=document.createElement('li');e.textContent=t;e.className=c||'';return e};
-function add(list,el,top){const u=$(list);if(u.dataset.used!=='1'){u.textContent='';u.dataset.used='1'}top?u.prepend(el):u.append(el);while(u.children.length>60)(top?u.lastChild:u.firstChild).remove();if(!top)u.scrollTop=u.scrollHeight}
-function ball(m){const e=document.createElement('i');e.textContent=m.wicket?'W':m.extraType?(/wide/i.test(m.extraType)?'Wd':/no/i.test(m.extraType)?'Nb':'Ex'):m.runs;e.className=m.wicket?'w':m.runs>=4?'b':'';const u=$('balls');u.prepend(e);while(u.children.length>12)u.lastChild.remove();const s=$('score');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}
-function connect(){const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?matchId=demo&since=${seq}`);
-ws.onopen=()=>{$('net').textContent='Live';$('net').className='on'};
-ws.onclose=()=>{$('net').className='';$('net').textContent='Offline. Reconnecting…';setTimeout(connect,1000)};
-ws.onmessage=e=>{const m=JSON.parse(e.data);
-if(m.type==='chat')return add('chat',li(m.name+': '+m.text));
-if(m.type==='commentary'){const x=$('b'+m.seq);if(x)x.textContent=x.dataset.at+' '+m.text;return}
-if(m.seq<=seq)return;seq=m.seq;
-$('score').textContent=m.total+'/'+m.wickets;$('sub').textContent=`${m.overs} overs, run rate ${m.runRate}, innings ${m.innings}`;
-const x=li('',m.wicket?'w':'');x.id='b'+m.seq;x.dataset.at=`${m.over}.${m.ball}`;x.textContent=x.dataset.at+' '+m.commentary;add('feed',x,true);ball(m)}}
-async function refresh(){try{const m=(await api('/api/matches')).matches[0];
-if(first){first=false;seq=Math.max(0,m.seq-30);connect()}
-open=m.openOver;$('open').textContent=open?`Open now: over ${open.over}, innings ${open.innings}`:'Locked. Opens when this over ends.';
-document.querySelectorAll('#buckets button').forEach(b=>b.disabled=!open);
-const l=(await api(base+'leaderboard')).leaderboard;$('board').replaceChildren(...(l.length?l.map(r=>li(r.name+': '+r.points)):[li('No points yet.')]))}catch(e){say('Could not load. Retrying.')}setTimeout(refresh,2000)}
-for(const b of ['0-5','6-10','11+']){const x=document.createElement('button');x.textContent=b+' runs';x.onclick=async()=>{try{await api(base+'predictions',{...open,bucket:b});say('Prediction saved')}catch(e){say(e.message)}};$('buckets').append(x,' ')}
-$('af').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/auth/'+e.submitter.value,Object.fromEntries(new FormData(e.target)));token=d.token;$('auth').hidden=$('login').hidden=true;say('Welcome, '+d.user.name)}catch(x){say(x.message)}};
-$('cf').onsubmit=async e=>{e.preventDefault();try{await api(base+'chat',{text:$('ct').value});$('ct').value='';say('')}catch(x){say(x.message)}};
-$('qf').onsubmit=async e=>{e.preventDefault();$('ans').textContent='Checking the data…';$('ans').className='wait';try{$('ans').textContent=(await api(base+'ask',{question:$('qt').value})).answer}catch(x){$('ans').textContent=x.message}$('ans').className=''};
-for(const t of ['Who is the top scorer?','Who has taken the most wickets?']){const c=document.createElement('button');c.type='button';c.textContent=t;c.onclick=()=>{$('qt').value=t;$('qf').requestSubmit()};$('chips').append(c)}
-const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
-const link=n=>{const a=el('a',n.title);a.href=n.link;a.target='_blank';a.rel='noopener';return a};
-async function loadNews(){try{const{news}=await api('/api/news');if(!news?.length)throw Error();const[top,...rest]=news,h=el('h3'),img=el('img');h.append(link(top));img.src=top.image||'';img.alt='';$('lead').replaceChildren(...(top.image?[img]:[]),h,el('p',top.summary));$('ticker').replaceChildren(...[0,1].map(k=>{const d=el('div');if(k)d.setAttribute('aria-hidden','true');d.append(...news.map(n=>{const a=link(n);if(k)a.tabIndex=-1;return a}));return d}));$('nl').replaceChildren(...rest.map(n=>{const e=li('');e.append(link(n),el('br'),el('small',new Date(n.date).toLocaleString()));return e}))}catch{$('nl').replaceChildren(li('News is unavailable right now.'));$('lead').replaceChildren()}setTimeout(loadNews,6e5)}
-let all=[],filter='',note='Loading matches…';
-function draw(){const list=all.filter(m=>{if(!filter)return true;const t=(m.teams||[]).join(' | ');return /\bIndia\b/.test(t)&&/women/i.test(t+m.name)===(filter==='women')});
-$('row').replaceChildren(...list.map(m=>{const c=el('div');c.className='m';c.tabIndex=0;c.append(el('small',m.name));for(const team of m.teams||[]){const p=el('p'),i=(m.teamInfo||[]).find(x=>x.name===team);if(i?.img){const f=el('img');f.src=i.img;f.alt='';p.append(f)}p.append(i?.shortname||team,el('span',(m.score||[]).filter(x=>x.inning.toLowerCase().startsWith(team.toLowerCase()+' inning')).map(x=>x.r+'/'+x.w).join(' & ')));c.append(p)}c.append(el('em',m.status));return c}));
-if(!list.length){const c=el('div',all.length?'No matches for this filter.':note);c.className='m';$('row').append(c)}}
-async function loadScores(){try{const d=await api('/api/scores');all=d.matches||[];note=d.configured?'No current matches to show.':'Add CRICKET_API_KEY to .env to see real matches.'}catch{note='Scores are unavailable right now.'}draw();setTimeout(loadScores,9e5)}
-$('next').onclick=()=>$('row').scrollBy({left:282,behavior:'smooth'});
-document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;draw()});
-draw();loadScores();
-loadNews();
-api(base+'chat').then(d=>d.messages.forEach(m=>add('chat',li(m.name+': '+m.text)))).catch(()=>{});refresh();
-</script><footer>Krizbuck AI</footer></html>
+    const $ = i => document.getElementById(i), base = '/api/matches/demo/'; let token = '', seq = 0, open = null, first = true;
+    async function api(url, body) {const r = await fetch(url, body && {method: 'POST', headers: {authorization: 'Bearer ' + token}, body: JSON.stringify(body)}); const d = await r.json(); if (!r.ok) throw Error(d.error); return d}
+    const say = t => $('msg').textContent = t;
+    const li = (t, c) => {const e = document.createElement('li'); e.textContent = t; e.className = c || ''; return e};
+    function add(list, el, top) {const u = $(list); if (u.dataset.used !== '1') {u.textContent = ''; u.dataset.used = '1'} top ? u.prepend(el) : u.append(el); while (u.children.length > 60) (top ? u.lastChild : u.firstChild).remove(); if (!top) u.scrollTop = u.scrollHeight}
+    function ball(m) {const e = document.createElement('i'); e.textContent = m.wicket ? 'W' : m.extraType ? (/wide/i.test(m.extraType) ? 'Wd' : /no/i.test(m.extraType) ? 'Nb' : 'Ex') : m.runs; e.className = m.wicket ? 'w' : m.runs >= 4 ? 'b' : ''; const u = $('balls'); u.prepend(e); while (u.children.length > 12) u.lastChild.remove(); const s = $('score'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump')}
+    function connect() {
+        const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?matchId=demo&since=${seq}`);
+        ws.onopen = () => {$('net').textContent = 'Live'; $('net').className = 'on'};
+        ws.onclose = () => {$('net').className = ''; $('net').textContent = 'Offline. Reconnecting…'; setTimeout(connect, 1000)};
+        ws.onmessage = e => {
+            const m = JSON.parse(e.data);
+            if (m.type === 'chat') return add('chat', li(m.name + ': ' + m.text));
+            if (m.type === 'commentary') {const x = $('b' + m.seq); if (x) x.textContent = x.dataset.at + ' ' + m.text; return }
+            if (m.seq <= seq) return; seq = m.seq;
+            $('score').textContent = m.total + '/' + m.wickets; $('sub').textContent = `${m.overs} overs, run rate ${m.runRate}, innings ${m.innings}`;
+            const x = li('', m.wicket ? 'w' : ''); x.id = 'b' + m.seq; x.dataset.at = `${m.over}.${m.ball}`; x.textContent = x.dataset.at + ' ' + m.commentary; add('feed', x, true); ball(m)
+        }
+    }
+    async function refresh() {
+        try {
+            const m = (await api('/api/matches')).matches[0];
+            if (first) {first = false; seq = Math.max(0, m.seq - 30); connect()}
+            open = m.openOver; $('open').textContent = open ? `Open now: over ${open.over}, innings ${open.innings}` : 'Locked. Opens when this over ends.';
+            document.querySelectorAll('#buckets button').forEach(b => b.disabled = !open);
+            const l = (await api(base + 'leaderboard')).leaderboard; $('board').replaceChildren(...(l.length ? l.map(r => li(r.name + ': ' + r.points)) : [li('No points yet.')]))
+        } catch (e) {say('Could not load. Retrying.')} setTimeout(refresh, 2000)
+    }
+    for (const b of ['0-5', '6-10', '11+']) {const x = document.createElement('button'); x.textContent = b + ' runs'; x.onclick = async () => {try {await api(base + 'predictions', {...open, bucket: b}); say('Prediction saved')} catch (e) {say(e.message)} }; $('buckets').append(x, ' ')}
+    $('af').onsubmit = async e => {e.preventDefault(); try {const d = await api('/api/auth/' + e.submitter.value, Object.fromEntries(new FormData(e.target))); token = d.token; $('auth').hidden = $('login').hidden = true; say('Welcome, ' + d.user.name)} catch (x) {say(x.message)} };
+    $('cf').onsubmit = async e => {e.preventDefault(); try {await api(base + 'chat', {text: $('ct').value}); $('ct').value = ''; say('')} catch (x) {say(x.message)} };
+    $('qf').onsubmit = async e => {e.preventDefault(); $('ans').textContent = 'Checking the data…'; $('ans').className = 'wait'; try {$('ans').textContent = (await api(base + 'ask', {question: $('qt').value})).answer} catch (x) {$('ans').textContent = x.message} $('ans').className = ''};
+    for (const t of ['Who is the top scorer?', 'Who has taken the most wickets?']) {const c = document.createElement('button'); c.type = 'button'; c.textContent = t; c.onclick = () => {$('qt').value = t; $('qf').requestSubmit()}; $('chips').append(c)}
+    const el = (tag, text) => {const e = document.createElement(tag); if (text) e.textContent = text; return e};
+    const link = n => {const a = el('a', n.title); a.href = n.link; a.target = '_blank'; a.rel = 'noopener'; return a};
+    async function loadNews() {try {const {news} = await api('/api/news'); if (!news?.length) throw Error(); const [top, ...rest] = news, h = el('h3'), img = el('img'); h.append(link(top)); img.src = top.image || ''; img.alt = ''; $('lead').replaceChildren(...(top.image ? [img] : []), h, el('p', top.summary)); $('ticker').replaceChildren(...[0, 1].map(k => {const d = el('div'); if (k) d.setAttribute('aria-hidden', 'true'); d.append(...news.map(n => {const a = link(n); if (k) a.tabIndex = -1; return a})); return d})); $('nl').replaceChildren(...rest.map(n => {const e = li(''); e.append(link(n), el('br'), el('small', new Date(n.date).toLocaleString())); return e}))} catch {$('nl').replaceChildren(li('News is unavailable right now.')); $('lead').replaceChildren()} setTimeout(loadNews, 6e5)}
+    let all = [], filter = '', note = 'Loading matches…';
+    function draw() {
+        const list = all.filter(m => {if (!filter) return true; const t = (m.teams || []).join(' | '); return /\bIndia\b/.test(t) && /women/i.test(t + m.name) === (filter === 'women')});
+        $('row').replaceChildren(...list.map(m => {const c = el('div'); c.className = 'm'; c.tabIndex = 0; c.append(el('small', m.name)); for (const team of m.teams || []) {const p = el('p'), i = (m.teamInfo || []).find(x => x.name === team); if (i?.img) {const f = el('img'); f.src = i.img; f.alt = ''; p.append(f)} p.append(i?.shortname || team, el('span', (m.score || []).filter(x => x.inning.toLowerCase().startsWith(team.toLowerCase() + ' inning')).map(x => x.r + '/' + x.w).join(' & '))); c.append(p)} c.append(el('em', m.status)); return c}));
+        if (!list.length) {const c = el('div', all.length ? 'No matches for this filter.' : note); c.className = 'm'; $('row').append(c)}
+    }
+    async function loadScores() {try {const d = await api('/api/scores'); all = d.matches || []; note = d.configured ? 'No current matches to show.' : 'Add CRICKET_API_KEY to .env to see real matches.'} catch {note = 'Scores are unavailable right now.'} draw(); setTimeout(loadScores, 9e5)}
+    $('next').onclick = () => $('row').scrollBy({left: 282, behavior: 'smooth'});
+    document.querySelectorAll('#quick button').forEach(b => b.onclick = () => {filter = b.dataset.f; draw()});
+    draw(); loadScores();
+    loadNews();
+    api(base + 'chat').then(d => d.messages.forEach(m => add('chat', li(m.name + ': ' + m.text)))).catch(() => { }); refresh();
+</script>
+<footer>Krizbuck AI</footer>
+
+</html>
