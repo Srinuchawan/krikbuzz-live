@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krizbuck AI | Live cricket score and match centre</title>
+<meta name="description" content="Live ball-by-ball cricket score, predictions, fan chat and match questions.">
+<meta property="og:title" content="Krizbuck AI">
+<meta property="og:description" content="Live cricket match centre">
+<link
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap"
+    rel="stylesheet">
+<style>
+    :root {
+        --g: #00875a;
+        --d: #075e43;
+        --bg: #f5f7f6;
+        --ink: #18221f;
+        --red: #d92d35;
+        --line: #dfe7e3
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px
+    }
+
+    body {
+        margin: 0;
+        font: 16px/1.5 "Barlow", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        overflow-wrap: anywhere
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 4px 18px;
+        align-items: center;
+        padding: 10px max(16px, calc(50% - 560px));
+        flex-wrap: wrap
+    }
+
+    nav b {
+        font: 800 1.4rem "Barlow Condensed", system-ui;
+        color: var(--d);
+        margin-right: auto
+    }
+
+    nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 6px 0;
+        border-bottom: 3px solid transparent;
+        transition: .2s
+    }
+
+    nav a:hover {
+        border-color: var(--g);
+        color: var(--g)
+    }
+
+    header {
+        background: var(--d) repeating-linear-gradient(90deg, #ffffff0a 0 60px, #0000 60px 120px);
+        color: #fff;
+        padding: 28px max(16px, calc(50% - 560px))
+    }
+
+    h1 {
+        margin: 0;
+        font: 700 1.3rem "Barlow Condensed", system-ui
+    }
+
+    #score {
+        font: 800 clamp(3.6rem, 15vw, 7rem)/1.05 "Barlow Condensed", system-ui;
+        font-variant-numeric: tabular-nums;
+        width: max-content
+    }
+
+    #net {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        font-weight: 600
+    }
+
+    #net:before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #bbb
+    }
+
+    #net.on:before {
+        background: var(--red);
+        animation: pulse 1.4s infinite
+    }
+
+    #balls {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        min-height: 36px;
+        overflow: hidden
+    }
+
+    #balls i {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #ffffff22;
+        font-style: normal;
+        font-weight: 700;
+        animation: pop .45s cubic-bezier(.2, 1.8, .4, 1)
+    }
+
+    #balls i.b {
+        background: #fff;
+        color: var(--d)
+    }
+
+    #balls i.w {
+        background: var(--red);
+        color: #fff
+    }
+
+    .bump {
+        animation: bump .5s
+    }
+
+    #msg {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        z-index: 9;
+        margin: 0;
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 30px;
+        width: max-content;
+        max-width: 92%
+    }
+
+    #msg:empty {
+        display: none
+    }
+
+    main {
+        max-width: 1152px;
+        margin: auto;
+        padding: 20px 16px 40px;
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start
+    }
+
+    @media(min-width:768px) {
+        main {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        #live,
+        #askbox {
+            grid-column: 1/-1
+        }
+    }
+
+    @media(min-width:1024px) {
+        main {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        #live {
+            grid-column: span 2;
+            grid-row: span 2
+        }
+
+        #live ul {
+            max-height: 640px
+        }
+    }
+
+    section {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 10px #07402d0d;
+        animation: rise .5s both
+    }
+
+    section[hidden] {
+        display: none
+    }
+
+    h2 {
+        font: 700 1.35rem "Barlow Condensed", system-ui;
+        margin: 0 0 8px;
+        color: var(--d)
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 320px;
+        overflow: auto
+    }
+
+    li {
+        padding: 9px 4px;
+        border-bottom: 1px solid var(--line);
+        animation: slide .35s
+    }
+
+    #feed li.w {
+        background: #fdecee;
+        color: #9d1620;
+        font-weight: 700
+    }
+
+    #chat li {
+        background: #eaf5f0;
+        border: 0;
+        border-radius: 4px 14px 14px 14px;
+        margin: 6px 0;
+        padding: 8px 12px;
+        width: fit-content;
+        max-width: 100%
+    }
+
+    input,
+    button {
+        font: inherit;
+        min-height: 46px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        padding: 10px 14px
+    }
+
+    input {
+        width: 100%;
+        margin: 4px 0;
+        background: #fff
+    }
+
+    button {
+        background: var(--g);
+        border-color: var(--g);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        margin: 4px 4px 0 0;
+        transition: transform .15s, background .2s
+    }
+
+    button:hover:enabled {
+        background: var(--d);
+        transform: translateY(-2px)
+    }
+
+    button:active:enabled {
+        transform: scale(.96)
+    }
+
+    button:disabled {
+        opacity: .45;
+        cursor: not-allowed
+    }
+
+    .chips button {
+        background: #fff;
+        color: var(--d);
+        min-height: 40px;
+        font-size: .9rem
+    }
+
+    .chips button:hover:enabled {
+        color: #fff
+    }
+
+    #ans:not(:empty) {
+        background: #eaf5f0;
+        border-radius: 4px 14px 14px 14px;
+        padding: 12px;
+        animation: slide .35s
+    }
+
+    #ans.wait {
+        animation: pulse 1s infinite
+    }
+
+    small {
+        color: #566a62
+    }
+
+    footer {
+        background: var(--ink);
+        color: #cfe0d8;
+        text-align: center;
+        padding: 20px
+    }
+
+    :focus-visible {
+        outline: 3px solid #e8a100;
+        outline-offset: 2px
+    }
+
+    @keyframes pulse {
+        50% {
+            opacity: .35
+        }
+    }
+
+    @keyframes pop {
+        from {
+            transform: scale(0)
+        }
+    }
+
+    @keyframes bump {
+        40% {
+            transform: scale(1.08)
+        }
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(14px)
+        }
+    }
+
+    @keyframes slide {
+        from {
+            opacity: 0;
+            transform: translateX(-12px)
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        * {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important
+        }
+    }
+
+    @media(max-width:480px) {
+        nav {
+            gap: 2px 0;
+            justify-content: space-between
+        }
+
+        nav b {
+            width: 100%
+        }
+    }
+
+    @media(min-width:1024px) {
+        #fans {
+            grid-column: 1/-1
+        }
+    }
+
+    #teams {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 14px 0
+    }
+
+    #teams figure {
+        margin: 0;
+        width: 125px;
+        text-align: center;
+        font-weight: 700;
+        font-size: .85rem;
+        animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) both
+    }
+
+    #teams svg {
+        width: 76px;
+        display: block;
+        margin: 0 auto 6px
+    }
+</style>
+<nav aria-label="Main"><b>Krizbuck AI</b><a href="#live">Live</a><a href="#askbox">Ask</a><a
+        href="#predict">Predict</a><a href="#fans">Chat</a><a href="#auth" id="login">Log in</a></nav>
+<header>
+    <h1 style="margin:0;font-size:1rem">Pune Panthers v Mumbai Mariners</h1>
+    <div id="teams">
+        <figure><svg viewBox="0 0 100 110" role="img" aria-label="Pune Panthers badge">
+                <path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#18221f" stroke="#fff" stroke-width="4" />
+                <g fill="#f5b82e">
+                    <ellipse cx="50" cy="70" rx="19" ry="15" />
+                    <circle cx="25" cy="49" r="8" />
+                    <circle cx="40" cy="35" r="8.5" />
+                    <circle cx="60" cy="35" r="8.5" />
+                    <circle cx="75" cy="49" r="8" />
+                </g>
+            </svg>
+            <figcaption>Pune Panthers</figcaption>
+        </figure><b>v</b>
+        <figure><svg viewBox="0 0 100 110" role="img" aria-label="Mumbai Mariners badge">
+                <path d="M50 4 94 18V56Q92 90 50 106Q8 90 6 56V18Z" fill="#1456a0" stroke="#fff" stroke-width="4" />
+                <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+                    <circle cx="50" cy="29" r="8" />
+                    <path d="M50 37V85M34 49H66M25 62Q28 85 50 85Q72 85 75 62" />
+                </g>
+            </svg>
+            <figcaption>Mumbai Mariners</figcaption>
+        </figure>
+    </div>
+    <div id="score">Loading…</div>
+    <div id="sub"></div>
+    <div id="balls" aria-label="Recent balls"></div>
+    <div id="net" role="status">Connecting…</div>
+</header>
+<p id="msg" role="alert" style="text-align:center"></p>
+<main>
+    <section id="live">
+        <h2>Ball by ball</h2>
+        <ul id="feed">
+            <li>Waiting for the first ball.</li>
+        </ul>
+    </section>
+    <section id="auth">
+        <h2>Join in</h2>
+        <form id="af"><input name="name" aria-label="Name" placeholder="Name (sign up only)"><input name="email"
+                type="email" aria-label="Email" placeholder="Email" required><input name="password" type="password"
+                aria-label="Password" placeholder="Password" required><button value="login">Log in</button> <button
+                value="signup">Sign up</button></form>
+    </section>
+    <section id="predict">
+        <h2>Predict the next over</h2>
+        <p id="open"></p>
+        <div id="buckets"></div>
+        <h2>Leaderboard</h2>
+        <ul id="board"></ul>
+    </section>
+    <section id="fans">
+        <h2>Fan chat</h2>
+        <ul id="chat" aria-live="polite"></ul>
+        <form id="cf"><input id="ct" aria-label="Chat message" placeholder="Say something" maxlength="200"
+                required><button>Send</button></form>
+    </section>
+    <section id="askbox">
+        <h2>Ask the match</h2>
+        <div class="chips" id="chips"></div>
+        <form id="qf"><input id="qt" aria-label="Question" placeholder="Who is the top scorer?"
+                required><button>Ask</button></form>
+        <p id="ans" aria-live="polite"></p><small>Predictions are never guaranteed outcomes.</small>
+    </section>
+</main>
+<script>
+    const $ = i => document.getElementById(i), base = '/api/matches/demo/'; let token = '', seq = 0, open = null, first = true;
+    async function api(url, body) {const r = await fetch(url, body && {method: 'POST', headers: {authorization: 'Bearer ' + token}, body: JSON.stringify(body)}); const d = await r.json(); if (!r.ok) throw Error(d.error); return d}
+    const say = t => $('msg').textContent = t;
+    const li = (t, c) => {const e = document.createElement('li'); e.textContent = t; e.className = c || ''; return e};
+    function add(list, el, top) {const u = $(list); if (u.dataset.used !== '1') {u.textContent = ''; u.dataset.used = '1'} top ? u.prepend(el) : u.append(el); while (u.children.length > 60) (top ? u.lastChild : u.firstChild).remove(); if (!top) u.scrollTop = u.scrollHeight}
+    function ball(m) {const e = document.createElement('i'); e.textContent = m.wicket ? 'W' : m.extraType ? (/wide/i.test(m.extraType) ? 'Wd' : /no/i.test(m.extraType) ? 'Nb' : 'Ex') : m.runs; e.className = m.wicket ? 'w' : m.runs >= 4 ? 'b' : ''; const u = $('balls'); u.prepend(e); while (u.children.length > 12) u.lastChild.remove(); const s = $('score'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump')}
+    function connect() {
+        const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?matchId=demo&since=${seq}`);
+        ws.onopen = () => {$('net').textContent = 'Live'; $('net').className = 'on'};
+        ws.onclose = () => {$('net').className = ''; $('net').textContent = 'Offline. Reconnecting…'; setTimeout(connect, 1000)};
+        ws.onmessage = e => {
+            const m = JSON.parse(e.data);
+            if (m.type === 'chat') return add('chat', li(m.name + ': ' + m.text));
+            if (m.type === 'commentary') {const x = $('b' + m.seq); if (x) x.textContent = x.dataset.at + ' ' + m.text; return }
+            if (m.seq <= seq) return; seq = m.seq;
+            $('score').textContent = m.total + '/' + m.wickets; $('sub').textContent = `${m.overs} overs, run rate ${m.runRate}, innings ${m.innings}`;
+            const x = li('', m.wicket ? 'w' : ''); x.id = 'b' + m.seq; x.dataset.at = `${m.over}.${m.ball}`; x.textContent = x.dataset.at + ' ' + m.commentary; add('feed', x, true); ball(m)
+        }
+    }
+    async function refresh() {
+        try {
+            const m = (await api('/api/matches')).matches[0];
+            if (first) {first = false; seq = Math.max(0, m.seq - 30); connect()}
+            open = m.openOver; $('open').textContent = open ? `Open now: over ${open.over}, innings ${open.innings}` : 'Locked. Opens when this over ends.';
+            document.querySelectorAll('#buckets button').forEach(b => b.disabled = !open);
+            const l = (await api(base + 'leaderboard')).leaderboard; $('board').replaceChildren(...(l.length ? l.map(r => li(r.name + ': ' + r.points)) : [li('No points yet.')]))
+        } catch (e) {say('Could not load. Retrying.')} setTimeout(refresh, 2000)
+    }
+    for (const b of ['0-5', '6-10', '11+']) {const x = document.createElement('button'); x.textContent = b + ' runs'; x.onclick = async () => {try {await api(base + 'predictions', {...open, bucket: b}); say('Prediction saved')} catch (e) {say(e.message)} }; $('buckets').append(x, ' ')}
+    $('af').onsubmit = async e => {e.preventDefault(); try {const d = await api('/api/auth/' + e.submitter.value, Object.fromEntries(new FormData(e.target))); token = d.token; $('auth').hidden = $('login').hidden = true; say('Welcome, ' + d.user.name)} catch (x) {say(x.message)} };
+    $('cf').onsubmit = async e => {e.preventDefault(); try {await api(base + 'chat', {text: $('ct').value}); $('ct').value = ''; say('')} catch (x) {say(x.message)} };
+    $('qf').onsubmit = async e => {e.preventDefault(); $('ans').textContent = 'Checking the data…'; $('ans').className = 'wait'; try {$('ans').textContent = (await api(base + 'ask', {question: $('qt').value})).answer} catch (x) {$('ans').textContent = x.message} $('ans').className = ''};
+    for (const t of ['Who is the top scorer?', 'Who has taken the most wickets?']) {const c = document.createElement('button'); c.type = 'button'; c.textContent = t; c.onclick = () => {$('qt').value = t; $('qf').requestSubmit()}; $('chips').append(c)}
+    api(base + 'chat').then(d => d.messages.forEach(m => add('chat', li(m.name + ': ' + m.text)))).catch(() => { }); refresh();
+</script>
+<footer>Krizbuck AI</footer>
+
+</html>
