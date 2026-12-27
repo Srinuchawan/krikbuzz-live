@@ -132,7 +132,6 @@ async function api(req, path, params, body) {
     broadcast({ type: 'chat', ...m });
     return [201, m];
   }
-  
   if (action === 'ask') {
     if (limited('ask' + user.id)) return [429, { error: 'Please wait a few seconds' }];
     const rows = await q('SELECT data FROM balls WHERE innings=$1 ORDER BY seq', [last?.innings ?? 0]);
