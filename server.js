@@ -46,7 +46,13 @@ async function comment(ball) {
   if (!line) return;
   const allowed = new Set(JSON.stringify(facts).match(/\d+/g));
   if ((line.match(/\d+/g) || []).some(n => !allowed.has(n))) return; // invented number
-  await q(`UPDATE balls SET data=jsonb_set(data,'{commentary}',to_jsonb($2::text)) WHERE seq=$1`, [ball.seq, line]);
+    try {
+    await q('INSERT INTO balls VALUES($1,$2,$3)', [ball.seq, ball.innings, ball]); // store, then send
+  } catch (e) {
+    // Another server saved this number first: reload the latest ball and carry on.
+    if (e.code === '23505') last = (await q('SELECT data FROM balls ORDER BY seq DESC LIMIT 1'))[0]?.data;
+    throw e;
+  }
   broadcast({ type: 'commentary', seq: ball.seq, text: line });
 }
 
