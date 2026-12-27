@@ -4,6 +4,7 @@ A real-time cricket match centre with a simulated live match, fan predictions, c
 
 ## Features
 
+
 - **Demo match:** Pune Panthers v Mumbai Mariners, simulated ball by ball and sent over WebSocket
 - **Predictions:** guess the runs in the next over and climb the leaderboard
 - **Fan chat:** limited to 5 messages per 10 seconds
